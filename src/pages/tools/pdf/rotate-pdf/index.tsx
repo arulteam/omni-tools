@@ -122,7 +122,7 @@ export default function RotatePdf({
       const rotatedPdf = await rotatePdf(input, values);
       setResult(rotatedPdf);
     } catch (error) {
-      throw new Error('Error rotating PDF: ' + error);
+      throw new Error('Error rotating PDF: ' + error, { cause: error });
     } finally {
       setIsProcessing(false);
     }
