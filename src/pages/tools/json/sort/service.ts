@@ -52,7 +52,7 @@ export const sortJson = (
   if (!Array.isArray(data)) throw new Error('Input must be a JSON array');
   if (data.length === 0) throw new Error('Array is empty');
 
-  const sorted = [...data].sort((a, b) => {
+  const sorted = data.toSorted((a, b) => {
     const aRow = a as Record<string, unknown>;
     const bRow = b as Record<string, unknown>;
     const aVal = aRow[key];

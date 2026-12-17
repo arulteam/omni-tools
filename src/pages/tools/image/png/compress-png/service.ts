@@ -358,7 +358,7 @@ function splitBox(
   histogram: Histogram,
   centers: Float32Array
 ): [Box, Box] {
-  const sorted = [...box.members].sort(
+  const sorted = box.members.toSorted(
     (left, right) =>
       centers[left * 4 + box.axis] - centers[right * 4 + box.axis]
   );
