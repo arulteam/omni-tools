@@ -24,7 +24,7 @@ export default function MergePdf({ title }: ToolComponentProps) {
       const mergeResult = await mergePdf(input.map((i) => i.file));
       setResult(mergeResult);
     } catch (error) {
-      throw new Error('Error merging PDF:' + error);
+      throw new Error('Error merging PDF:' + error, { cause: error });
     } finally {
       setIsProcessing(false);
     }
