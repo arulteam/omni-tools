@@ -24,5 +24,19 @@ export default defineConfig({
     setupFiles: '.vitest/setup',
     include: ['**/*.test.{ts,tsx}']
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id: string) {
+          if (!id.includes('node_modules')) return undefined;
+          if (id.includes('@mui') || id.includes('@emotion')) return 'mui-vendor';
+          if (id.includes('react-dom') || id.includes('react-router') || id.includes('/react/')) return 'react-vendor';
+          if (id.includes('i18next')) return 'i18n-vendor';
+          if (id.includes('@iconify')) return 'iconify-vendor';
+          return undefined;
+        }
+      }
+    }
+  },
   worker: { format: 'es' }
 });
