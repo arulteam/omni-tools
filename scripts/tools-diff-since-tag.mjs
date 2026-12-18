@@ -8,6 +8,17 @@ const repoRoot = join(currentDirname, '..');
 const tag = process.argv[2];
 const ref = process.argv[3] ?? 'HEAD';
 
+// Only allow characters valid in git ref names. Anything else (spaces, quotes, $, backticks, ;, |, &) is rejected so it can never reach the shell.
+const SAFE_GIT_REF = /^[A-Za-z0-9._~^@/-]+$/;
+if (tag && !SAFE_GIT_REF.test(tag)) {
+  console.error('Invalid tag name: contains unsupported characters.');
+  process.exit(1);
+}
+if (!SAFE_GIT_REF.test(ref)) {
+  console.error('Invalid ref name: contains unsupported characters.');
+  process.exit(1);
+}
+
 if (!tag) {
   console.error('Usage: node scripts/tools-diff-since-tag.mjs <tag> [ref]');
   process.exit(1);
