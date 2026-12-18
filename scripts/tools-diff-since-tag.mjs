@@ -13,6 +13,12 @@ if (!tag) {
   process.exit(1);
 }
 
+const SAFE_GIT_REF = /^[A-Za-z0-9][A-Za-z0-9._\/~^-]*$/;
+if (!SAFE_GIT_REF.test(tag) || !SAFE_GIT_REF.test(ref)) {
+  console.error('Invalid tag or ref: only alphanumerics and . _ / ~ ^ - are allowed.');
+  process.exit(1);
+}
+
 const run = (cmd) =>
   execSync(cmd, { cwd: repoRoot, encoding: 'utf-8' }).trim();
 
