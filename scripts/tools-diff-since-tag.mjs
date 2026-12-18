@@ -13,6 +13,13 @@ if (!tag) {
   process.exit(1);
 }
 
+// Restrict user-supplied git refs to a safe allowlist before they are interpolated into shell commands.
+const SAFE_GIT_REF = /^[A-Za-z0-9._\/-]+$/;
+if (!SAFE_GIT_REF.test(tag) || !SAFE_GIT_REF.test(ref)) {
+  console.error('Invalid tag or ref: only letters, digits, ".", "_", "/", and "-" are allowed.');
+  process.exit(1);
+}
+
 const run = (cmd) =>
   execSync(cmd, { cwd: repoRoot, encoding: 'utf-8' }).trim();
 
