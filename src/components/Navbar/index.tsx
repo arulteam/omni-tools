@@ -115,7 +115,7 @@ const Navbar: React.FC<NavbarProps> = ({
     />,
     <Icon
       key="discord"
-      onClick={() => window.open('https://discord.gg/SDbbn3hT4b', '_blank')}
+      onClick={() => window.open('https://discord.gg/SDbbn3hT4b', '_blank', 'noopener,noreferrer')}
       style={{ cursor: 'pointer' }}
       fontSize={30}
       icon={'ic:baseline-discord'}
